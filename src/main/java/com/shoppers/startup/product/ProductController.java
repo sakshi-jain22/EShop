@@ -1,6 +1,7 @@
 package com.shoppers.startup.product;
 
 import com.shoppers.startup.product.dto.CreateProductRequest;
+import com.shoppers.startup.product.dto.ProductResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -16,10 +17,15 @@ public class ProductController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Product create(@Valid @RequestBody CreateProductRequest request) {
+    public ProductResponse create(@Valid @RequestBody CreateProductRequest request) {
         return service.create(request);
     }
 
     @GetMapping
-    public List<Product> list() { return service.list(); }
+    public List<ProductResponse> list() { return service.list(); }
+
+    @GetMapping("/{id}")
+    public ProductResponse get(@PathVariable Long id) {
+        return service.get(id);
+    }
 }
